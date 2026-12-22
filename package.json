@@ -1,0 +1,11 @@
+{
+  "name": "segue-mixer",
+  "version": "1.0.0",
+  "description": "Turns a folder of your own songs into one continuous mix. Runs in the browser or on the command line.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "bin": { "segue-mixer": "cli.js" },
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test", "start": "node scripts/serve.js" }
+}

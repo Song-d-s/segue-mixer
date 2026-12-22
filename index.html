@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Segue: mix your own songs</title>
+<meta name="description" content="Turns your own songs into one continuous mix. Runs entirely in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self'; img-src 'self' data:; media-src blob:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23121412' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23dfe3de' d='M10 0h6v16H4v-5h3V6h3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <canvas id="hero" aria-hidden="true"></canvas>
+  <h1>Segue</h1>
+  <p id="lead">Drop in your songs. Get one long mix.</p>
+  <div id="pick">
+    <button type="button" id="open">Choose songs</button>
+    <button type="button" id="demo" class="quiet">Try it with four demo songs</button>
+    <input type="file" id="file" accept="audio/*,.flac,.m4a,.opus" multiple hidden>
+    <p>MP3, M4A, FLAC, WAV, OGG. Your music stays on this computer.</p>
+  </div>
+</header>
+<main id="mix" aria-label="Your mix"></main>
+<footer id="bar" hidden>
+  <button type="button" id="play" aria-label="Play mix">Play</button>
+  <div id="over" role="slider" tabindex="0" aria-label="Position in the mix" aria-valuemin="0"><canvas id="map"></canvas></div>
+  <output id="time">0:00</output>
+  <label>Transitions
+    <select id="length"><option value="short">short</option><option value="balanced" selected>balanced</option><option value="long">long</option></select>
+  </label>
+  <button type="button" id="sort">Best order</button>
+  <button type="button" id="more">Add songs</button>
+  <button type="button" id="save" class="hot">Save mix</button>
+</footer>
+<p id="say" role="status" aria-live="polite"></p>
+<div id="dropzone" aria-hidden="true">Drop them</div>
+<noscript>Segue needs JavaScript.</noscript>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

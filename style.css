@@ -1,0 +1,71 @@
+/* Two tones and one signal colour. Every song owns a tone; a transition is the place where one tone takes over
+   from the other, drawn separately for highs, mids and bass. Pink only ever means "now" or "repeats". */
+:root { --ink: #121412; --fog: #dfe3de; --hot: #ff2e7e; --face: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif; --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace; --pad: clamp(18px, 3.2vw, 52px); }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ink); scroll-padding-bottom: 110px; }
+body { font: 400 16px/1.45 var(--face); color: var(--ink); background: var(--fog); min-height: 100vh; min-height: 100dvh; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 2px solid currentColor; border-radius: 0; padding: 9px 16px; min-height: 44px; font-weight: 600; }
+button:disabled { opacity: .35; cursor: default; }
+select { background: transparent; border: 0; border-bottom: 2px solid currentColor; border-radius: 0; padding: 6px 2px; min-height: 40px; font-weight: 600; }
+select option { color: #121412; background: #dfe3de; }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+
+#top { position: relative; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+#hero { position: absolute; inset: 0; width: 100%; height: 100%; }
+h1 { position: relative; font-size: clamp(110px, 33vw, 640px); line-height: .74; letter-spacing: -.065em; font-weight: 700; font-stretch: 75%; padding: .1em 0 0 calc(var(--pad) - .04em); color: #fff; mix-blend-mode: difference; pointer-events: none; }
+#lead { position: relative; align-self: end; padding: 0 var(--pad) 22px; font-size: clamp(26px, 3.6vw, 58px); line-height: 1.02; letter-spacing: -.025em; font-weight: 600; max-width: 13em; color: #fff; mix-blend-mode: difference; }
+#pick { position: relative; background: var(--fog); padding: 20px var(--pad); display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: center; }
+#pick button { font-size: 18px; padding: 13px 24px; }
+#open { background: var(--ink); color: var(--fog); border-color: var(--ink); }
+.quiet { border-color: transparent; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+#pick p { margin-left: auto; font-size: 15px; }
+body.has #top { min-height: 0; display: flex; align-items: center; height: 76px; }
+body.has h1 { font-size: 54px; line-height: 1; padding-top: 0; }
+body.has #lead, body.has #pick { display: none; }
+
+.song, .seam { position: relative; }
+.ink { background: var(--ink); color: var(--fog); }
+.fog { background: var(--fog); color: var(--ink); }
+.song { padding: clamp(26px, 4.5vw, 70px) var(--pad); display: grid; grid-template-columns: 1fr auto; gap: 14px 30px; align-items: end; }
+.song h2 { font-size: clamp(34px, 7.4vw, 128px); line-height: .92; letter-spacing: -.045em; font-weight: 700; font-stretch: 75%; overflow-wrap: anywhere; text-wrap: balance; }
+.song.long h2 { font-size: clamp(28px, 4.6vw, 78px); line-height: .98; }
+.song dl { display: flex; flex-wrap: wrap; gap: 4px 26px; grid-column: 1; font: 14px/1.5 var(--mono); }
+.song dl div { display: flex; gap: .6em; }
+.song dt { opacity: .68; }
+.song dd { font-variant-numeric: tabular-nums; }
+.song nav { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 0; }
+.song nav button { border-width: 0; font-size: 20px; min-width: 44px; padding: 8px; }
+.song nav button:hover:not(:disabled) { background: var(--hot); color: #121412; }
+.song.wait h2 { opacity: .4; }
+
+.seam canvas { display: block; width: 100%; height: clamp(210px, 34vw, 430px); cursor: pointer; }
+.seam form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 26px; padding: 20px var(--pad) 0; }
+.seam .go { background: var(--hot); border-color: var(--hot); color: #121412; }
+.seam label { font-size: 14px; display: grid; }
+.seam .why { flex: 1 1 320px; max-width: 62ch; font-size: 17px; line-height: 1.35; }
+.seam.none { padding: 18px var(--pad); font-size: 17px; }
+
+#bar { position: sticky; bottom: 0; z-index: 5; background: var(--ink); color: var(--fog); border-top: 2px solid var(--fog); display: flex; align-items: center; gap: 10px 16px; padding: 10px var(--pad); }
+#bar[hidden] { display: none; }
+#over { flex: 1; min-width: 120px; height: 44px; cursor: pointer; }
+#over canvas { width: 100%; height: 100%; display: block; }
+#time { font: 14px var(--mono); font-variant-numeric: tabular-nums; min-width: 8.5em; text-align: right; }
+#bar label { display: flex; gap: 8px; align-items: center; font-size: 15px; }
+#bar .hot { background: var(--fog); color: var(--ink); border-color: var(--fog); }
+#say { position: fixed; z-index: 6; left: 0; bottom: 0; background: var(--hot); color: #121412; font-weight: 600; padding: 9px var(--pad) 9px var(--pad); max-width: 100%; }
+#say:empty { display: none; }
+#dropzone { position: fixed; inset: 0; z-index: 9; display: none; place-items: center; background: var(--hot); color: #121412; font-size: 15vw; font-weight: 700; font-stretch: 75%; letter-spacing: -.05em; }
+body.over #dropzone { display: grid; pointer-events: none; }
+
+@media (max-width: 860px) {
+  #bar { flex-wrap: wrap; }
+  #over { order: -1; flex-basis: 100%; }
+  #bar label { font-size: 0; gap: 0; } #bar select { font-size: 15px; }
+  #bar button { padding: 8px 10px; font-size: 15px; }
+  #time { min-width: 0; flex: 1; font-size: 13px; }
+  #pick p { margin-left: 0; }
+  .song { grid-template-columns: 1fr; }
+  .song nav { grid-row: auto; grid-column: 1; margin-left: -12px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
