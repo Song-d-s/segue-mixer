@@ -10,7 +10,7 @@ No Spotify, no account, no install. Want the same idea inside Spotify? See [play
 
 ## Use it
 
-1. Open the page and drop in two or more songs (MP3, M4A, FLAC, WAV, OGG), or try the built-in demo songs.
+1. Open the page and drop in two or more songs (MP3, M4A, AAC, FLAC, WAV, OGG, Opus, AIFF, MP4), or try the built-in demo songs.
 2. Press **Hear it** on any transition. Change style, length or loop if you like something else better.
 3. Press **Save mix** to get one WAV file and a track list with start times.
 
@@ -36,9 +36,13 @@ node cli.js "path/to/songs" -o mix.wav
 
 | Option | |
 | --- | --- |
+| `-o, --out <file>` | output WAV file (default: `mix.wav`) |
 | `--keep-order` | keep the order (folders: by file name) |
-| `--length short\|balanced\|long` | preferred transition length |
-| `--plan` | only print the plan |
+| `--length short\|balanced\|long` | preferred transition length (default: `balanced`) |
+| `--plan` | only print the plan, write nothing |
+| `-h, --help` | show help and exit |
+
+The track list is written next to the WAV file (`mix.wav` writes `mix.txt`). For a folder, Segue reads only files directly inside it, sorted naturally by name (`10` after `9`), matching `.mp3`, `.m4a`, `.aac`, `.flac`, `.wav`, `.ogg`, `.opus`, `.aif`, `.aiff`, and `.wma`.
 
 `npm start` runs the web page locally at http://localhost:4173.
 
