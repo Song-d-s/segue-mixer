@@ -1,6 +1,6 @@
 # Code of Conduct
 
-loopscope is a friendly place for people of every background and skill level. Many contributors here open their first pull request ever.
+Segue is a friendly place for people of every background and skill level. First pull requests are welcome.
 
 * Be kind and patient, especially with beginners.
 * Give feedback on the code, not the person.
