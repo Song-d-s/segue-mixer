@@ -1,0 +1,17 @@
+name: Idea
+description: A new transition style, loop or feature
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should Segue do?
+      description: For a transition style, describe what bass, mids and highs of both songs do.
+    validations:
+      required: true
+  - type: checkboxes
+    id: self
+    attributes:
+      label: Do you want to build it?
+      options:
+        - label: Yes, I'd like to try

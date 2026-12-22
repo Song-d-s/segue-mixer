@@ -60,6 +60,10 @@ For each pair of songs Segue scores many combinations of exit point, entry point
 
 Plain JavaScript, no dependencies, no build step. `npm test` runs the tests on synthetic songs.
 
+## Contribute
+
+A new transition style is four short lines, and you can hear it right away: see [CONTRIBUTING.md](CONTRIBUTING.md). Or pick a [good first issue](https://github.com/clean09/segue-mixer/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+
 ## Known limits
 
 - Voice detection is an estimate from the stereo image and harmonics, not real stem separation.

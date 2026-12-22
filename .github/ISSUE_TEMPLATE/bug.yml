@@ -1,0 +1,28 @@
+name: Bug report
+description: Something doesn't work or sounds wrong
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: e.g. Windows 11, Firefox 146 / Ubuntu, command line, Node 22
+    validations:
+      required: true
+  - type: input
+    id: songs
+    attributes:
+      label: Does it also happen with the demo songs?
+      description: Please don't attach music. Tempo, length and file type of the songs are enough.
+  - type: textarea
+    id: console
+    attributes:
+      label: Error messages
+      description: On the page, press F12, open "Console" and paste red lines here.
+      render: text
